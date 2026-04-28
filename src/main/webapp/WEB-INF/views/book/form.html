@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<meta charset="UTF-8">
+<body>
+
+<h2 th:text="${book.id == 0} ? 'Thêm sách' : 'Cập nhật sách'"></h2>
+
+<form th:object="${book}"
+      th:action="${book.id == 0} ? @{/books/create} : @{/books/edit}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    <div>
+        Tiêu đề:
+        <input th:field="*{title}"/>
+        <p style="color:red" th:errors="*{title}"></p>
+    </div>
+
+    <div>
+        Tác giả:
+        <input th:field="*{author}"/>
+        <p style="color:red" th:errors="*{author}"></p>
+    </div>
+
+    <div>
+        ISBN:
+        <input th:field="*{isbn}"/>
+        <p style="color:red" th:errors="*{isbn}"></p>
+    </div>
+
+    <div>
+        Năm XB:
+        <input type="number" th:field="*{publicationYear}"/>
+        <p style="color:red" th:errors="*{publicationYear}"></p>
+    </div>
+
+    <div>
+        Giá:
+        <input type="number" th:field="*{price}"/>
+        <p style="color:red" th:errors="*{price}"></p>
+    </div>
+
+    <button type="submit">Lưu</button>
+</form>
+
+<a th:href="@{/books}">← Quay lại</a>
+
+</body>
+</html>

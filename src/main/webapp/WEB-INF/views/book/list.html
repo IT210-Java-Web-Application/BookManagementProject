@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sách</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h2>Danh sách sách</h2>
+
+<form method="get" th:action="@{/books}">
+    <input name="keyword" th:value="${keyword}" placeholder="Tìm kiếm...">
+    <button type="submit">Tìm</button>
+</form>
+
+<a class="btn" th:href="@{/books/create}">+ Thêm sách</a>
+
+<p th:if="${books.isEmpty()}">Chưa có sách nào trong thư viện.</p>
+
+<table>
+    <tr>
+        <th>STT</th>
+        <th>
+            <a th:href="@{/books(sortBy='title',dir=${dir=='asc'?'desc':'asc'},keyword=${keyword})}">
+                Tiêu đề
+            </a>
+        </th>
+        <th>Tác giả</th>
+        <th>ISBN</th>
+        <th>
+            <a th:href="@{/books(sortBy='publicationYear',dir=${dir=='asc'?'desc':'asc'},keyword=${keyword})}">
+                Năm
+            </a>
+        </th>
+        <th>
+            <a th:href="@{/books(sortBy='price',dir=${dir=='asc'?'desc':'asc'},keyword=${keyword})}">
+                Giá
+            </a>
+        </th>
+        <th>Hành động</th>
+    </tr>
+
+    <tr th:each="b,i : ${books}">
+        <td th:text="${i.index+1}"></td>
+        <td th:text="${b.title}"></td>
+        <td th:text="${b.author}"></td>
+        <td th:text="${b.isbn}"></td>
+        <td th:text="${b.publicationYear}"></td>
+        <td th:text="${b.price}"></td>
+        <td>
+            <a th:href="@{/books/edit/{id}(id=${b.id})}">Sửa</a> |
+            <a th:href="@{/books/delete/{id}(id=${b.id})}"
+               onclick="return confirm('Xóa?')">Xóa</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
